@@ -1,0 +1,48 @@
+[gd_scene load_steps=7 format=3 uid="uid://c7r284q0cyxjk"]
+
+[ext_resource type="Script" uid="uid://cmrve1pngqcxc" path="res://Scripts/basicEnemy.gd" id="1_fg611"]
+[ext_resource type="Texture2D" uid="uid://maija3q6ap0e" path="res://Art/Sprites/Penguin Idle.png" id="2_1rpai"]
+[ext_resource type="Texture2D" uid="uid://du1i1mcv7cgrn" path="res://Art/Sprites/Penguin Hurt 1.png" id="3_ao4dg"]
+[ext_resource type="Texture2D" uid="uid://cwwrmfwayq81f" path="res://Art/Sprites/Penguin Hurt 2.png" id="4_nnwb6"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ao4dg"]
+radius = 0.4
+height = 1.5
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nnwb6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_1rpai")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_ao4dg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_nnwb6")
+}],
+"loop": false,
+"name": &"death",
+"speed": 5.0
+}]
+
+[node name="Enemy_A" type="CharacterBody3D"]
+collision_layer = 4
+script = ExtResource("1_fg611")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_ao4dg")
+
+[node name="PenguinSprite" type="AnimatedSprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0656005, 0)
+pixel_size = 0.007
+billboard = 2
+texture_filter = 2
+sprite_frames = SubResource("SpriteFrames_nnwb6")
+animation = &"Idle"
+autoplay = "Idle"

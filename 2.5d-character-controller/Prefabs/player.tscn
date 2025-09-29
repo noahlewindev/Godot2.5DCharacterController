@@ -1,0 +1,178 @@
+[gd_scene load_steps=26 format=3 uid="uid://cxmyhp0hqoo1d"]
+
+[ext_resource type="Texture2D" uid="uid://740u1tibmaou" path="res://Art/Sprites/Duck Hammer 1.png" id="1_b30ri"]
+[ext_resource type="Script" uid="uid://d3qyfbxhgbb6y" path="res://Scripts/player.gd" id="1_ms580"]
+[ext_resource type="Texture2D" uid="uid://bjr2hdms1ba85" path="res://Art/Sprites/Duck Idle 1.png" id="1_y6xdh"]
+[ext_resource type="Texture2D" uid="uid://btl0ojf5x3oga" path="res://Art/Sprites/Duck Hammer 2.png" id="2_ms580"]
+[ext_resource type="Texture2D" uid="uid://csn038g1rf4j3" path="res://Art/Sprites/Duck Jump 2.png" id="3_i3mxk"]
+[ext_resource type="Texture2D" uid="uid://dxlj4ye4dshmv" path="res://Art/Sprites/Duck Hammer 3.png" id="3_q7l0e"]
+[ext_resource type="Texture2D" uid="uid://crujndxgvvogf" path="res://Art/Sprites/Duck Hammer 4.png" id="4_0fs2y"]
+[ext_resource type="Texture2D" uid="uid://b86t6m8c508yj" path="res://Art/Sprites/Duck Jump 3.png" id="4_qvmbc"]
+[ext_resource type="Texture2D" uid="uid://bmpm4r5theb0g" path="res://Art/Sprites/Duck Jump 4.png" id="5_qjulh"]
+[ext_resource type="Texture2D" uid="uid://cqawlk6umwsv2" path="res://Art/Sprites/Duck Hammer 5.png" id="5_wphcr"]
+[ext_resource type="Texture2D" uid="uid://p0v37bo0mo7" path="res://Art/Sprites/Duck Jump 5.png" id="6_evqxc"]
+[ext_resource type="Texture2D" uid="uid://diycud4qk4cj2" path="res://Art/Sprites/Duck Jump 6.png" id="7_6gc6r"]
+[ext_resource type="Texture2D" uid="uid://dmwojpflsyvjl" path="res://Art/Sprites/Duck Waddle 1.png" id="7_and0b"]
+[ext_resource type="Texture2D" uid="uid://dfps0erwktvme" path="res://Art/Sprites/Duck Waddle 2.png" id="8_405c5"]
+[ext_resource type="Texture2D" uid="uid://s27rlo1qke5h" path="res://Art/Sprites/Duck Jump 1.png" id="8_q7l0e"]
+[ext_resource type="Texture2D" uid="uid://dw66xt6givu28" path="res://Art/Sprites/Duck Waddle 3.png" id="9_i3mxk"]
+[ext_resource type="Texture2D" uid="uid://bpvu6e7m55jcc" path="res://Art/Sprites/Duck Waddle 4.png" id="10_qvmbc"]
+[ext_resource type="Texture2D" uid="uid://1n1nr1o1nv6s" path="res://Art/Sprites/Duck Shoot 1.png" id="11_qjulh"]
+[ext_resource type="Texture2D" uid="uid://bjbjhrn7atcsd" path="res://Art/Sprites/Duck Shoot 2.png" id="12_evqxc"]
+[ext_resource type="Texture2D" uid="uid://lnv5r6amayxu" path="res://Art/Sprites/Duck Shoot 3.png" id="13_6gc6r"]
+[ext_resource type="Texture2D" uid="uid://djyqcrdxelsva" path="res://Art/Sprites/Duck Shoot 4.png" id="14_vjsh3"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3icqa"]
+radius = 0.4
+height = 1.5
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5wxv7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_q7l0e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_i3mxk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_qvmbc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_qjulh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_evqxc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_6gc6r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_y6xdh")
+}],
+"loop": false,
+"name": &"doublejump",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_b30ri")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_ms580")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_q7l0e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_0fs2y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_wphcr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_y6xdh")
+}],
+"loop": false,
+"name": &"hammer",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_y6xdh")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_q7l0e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_y6xdh")
+}],
+"loop": false,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_and0b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_405c5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_i3mxk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_qvmbc")
+}],
+"loop": true,
+"name": &"move",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_qjulh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_evqxc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_6gc6r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_vjsh3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_y6xdh")
+}],
+"loop": false,
+"name": &"shoot",
+"speed": 11.0
+}]
+
+[sub_resource type="SeparationRayShape3D" id="SeparationRayShape3D_b30ri"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_i3mxk"]
+height = 1.10522
+radius = 1.17383
+
+[node name="Player" type="CharacterBody3D"]
+collision_layer = 2
+script = ExtResource("1_ms580")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_3icqa")
+
+[node name="PlayerSprite" type="AnimatedSprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0288932, 0)
+pixel_size = 0.007
+texture_filter = 2
+sprite_frames = SubResource("SpriteFrames_5wxv7")
+animation = &"shoot"
+
+[node name="SpringArm3D" type="SpringArm3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.254451, 0)
+shape = SubResource("SeparationRayShape3D_b30ri")
+spring_length = 2.0
+
+[node name="Camera3D" type="Camera3D" parent="SpringArm3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.00123236, 1.98613)
+
+[node name="MeleeHitbox" type="Area3D" parent="."]
+collision_mask = 4
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeleeHitbox"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0.111299, -0.555131)
+shape = SubResource("CylinderShape3D_i3mxk")
+
+[node name="ShootRay" type="RayCast3D" parent="."]
+target_position = Vector3(0, 0, -10)
+collision_mask = 4
+collide_with_areas = true
+
+[connection signal="body_entered" from="MeleeHitbox" to="." method="_on_melee_hitbox_body_entered"]

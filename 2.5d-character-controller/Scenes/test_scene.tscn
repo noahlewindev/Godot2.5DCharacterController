@@ -1,0 +1,35 @@
+[gd_scene load_steps=4 format=3 uid="uid://cihwbg7jhrla7"]
+
+[ext_resource type="PackedScene" uid="uid://cxmyhp0hqoo1d" path="res://Prefabs/player.tscn" id="1_3dogw"]
+[ext_resource type="PackedScene" uid="uid://c7r284q0cyxjk" path="res://Prefabs/enemy_a.tscn" id="2_r5l72"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6w285"]
+albedo_color = Color(0.513726, 1, 1, 1)
+
+[node name="Test_scene" type="Node3D"]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00044179, 0.0045197, -0.000322104)
+use_collision = true
+size = Vector3(8, 1, 8)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.88799, 3.74335, -6.09737)
+use_collision = true
+size = Vector3(8, 8.47766, 10.8083)
+material = SubResource("StandardMaterial3D_6w285")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.3656, 7.74479, 8.82934)
+use_collision = true
+size = Vector3(8, 16.4805, 10.8083)
+
+[node name="Player" parent="." instance=ExtResource("1_3dogw")]
+transform = Transform3D(0.0817819, 0, 0.99665, 0, 1, 0, -0.99665, 0, 0.0817819, 1.03195, 1.37163, 0.502059)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.145257, -0.641217, 0.753486, 0, 0.761563, 0.648091, -0.989394, -0.0941398, 0.110622, 9.82664, 14.4146, 7.32956)
+shadow_enabled = true
+
+[node name="Enemy_A" parent="." instance=ExtResource("2_r5l72")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.95261, 1.33492, -2.0063)
